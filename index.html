@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#426b83">
+<title>LIB 360 | Virtual Tour Perpustakaan Kota Tarakan</title>
+<meta name="description" content="Jelajahi ruang, koleksi, dan fasilitas Perpustakaan Kota Tarakan melalui virtual tour 360 derajat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#426b83;--soft:#dce8ed;--dark:#263943;font-family:'DM Sans',sans-serif;color:#242522;background:#f7f7f3;font-synthesis:none;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit}
+.container{width:min(1160px,calc(100% - 48px));margin:auto}
+.nav{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e8e7e0}
+.brand{display:flex;align-items:center;gap:11px;font:800 18px Manrope,sans-serif;letter-spacing:-.7px}
+.brand-mark{width:36px;height:36px;border-radius:11px;background:var(--accent);display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px}
+.navlinks{display:flex;align-items:center;gap:31px;font-size:13px;color:#686a63}.navlinks a:hover{color:var(--accent)}
+.nav-cta,.primary{background:var(--accent);color:#fff;padding:13px 19px;border-radius:4px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:12px;border:0;cursor:pointer;transition:background .2s}
+.nav-cta:hover,.primary:hover{background:#365a70}
+.menu{display:none;background:none;border:0;font-size:24px;cursor:pointer}
+.hero{padding:78px 0 65px;display:grid;grid-template-columns:1fr 1.02fr;gap:58px;align-items:center}
+.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-1.8px}
+h1{font-size:clamp(42px,5.5vw,68px);line-height:1.07;margin:18px 0 20px;font-weight:600}
+h1 span{color:var(--accent)}
+.lead{color:#6e7069;font-size:15px;line-height:1.85;max-width:490px}
+.actions{display:flex;gap:12px;align-items:center;margin-top:29px;flex-wrap:wrap}
+.secondary{padding:13px 18px;border:1px solid #d9d9d1;border-radius:4px;font-size:13px;font-weight:600}
+.secondary:hover{border-color:var(--accent);color:var(--accent)}
+.hero-note{font-size:12px;color:#8a8b84;margin-top:32px}
+.hero-visual{position:relative;min-height:440px;background:linear-gradient(135deg,var(--soft),#d7d3c8);overflow:hidden;border-radius:3px;cursor:pointer}
+.hero-visual img{width:100%;height:440px;object-fit:cover;display:block;transition:transform .5s}
+.hero-visual:hover img{transform:scale(1.03)}
+.visual-tag{position:absolute;bottom:20px;left:20px;background:#fff;padding:13px 16px;font-size:11px;letter-spacing:1px}
+.section{padding:90px 0}.section.white{background:#fff}
+.section-top{display:flex;justify-content:space-between;gap:40px;align-items:end;margin-bottom:38px}
+.section-index{font-size:11px;letter-spacing:1.6px;color:var(--accent);font-weight:700}
+h2{font-size:clamp(30px,4vw,45px);line-height:1.15;margin:13px 0 0;font-weight:600}
+.section-desc{max-width:390px;color:#74766f;font-size:14px;line-height:1.8}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.about-copy{font-size:15px;line-height:1.9;color:#686a63}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:#fff;padding:27px 25px;min-height:205px;border:1px solid #eeede7}
+.card-no{font:700 12px Manrope;color:var(--accent);letter-spacing:1px}
+.card h3{font-size:20px;letter-spacing:-.6px;margin:27px 0 9px}
+.card p{font-size:13px;line-height:1.75;color:#777970;margin:0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.step{border-top:1px solid #d9d9d1;padding-top:20px}.step-no{font:700 12px Manrope;color:var(--accent)}
+.step h3{font-size:19px;margin:17px 0 8px;letter-spacing:-.5px}.step p{font-size:13px;line-height:1.8;color:#777970}
+.cta{background:var(--dark);color:#fff;padding:58px 0;margin-top:30px}
+.cta-inner{display:flex;justify-content:space-between;align-items:center;gap:25px}.cta h2{font-size:clamp(28px,4vw,42px);max-width:650px}
+.cta p{font-size:13px;color:#c7c7bf}
+.footer{padding:28px 0;color:#85877f;font-size:11px}.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center}
+
+/* Overlay virtual tour */
+#tour{position:fixed;inset:0;z-index:100;background:#000;display:none;flex-direction:column}
+#tour.open{display:flex}
+.tour-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:var(--dark);color:#fff;font-size:13px}
+.tour-bar strong{font-family:Manrope,sans-serif;letter-spacing:-.3px}
+.tour-bar .btns{display:flex;gap:8px}
+.tour-bar a,.tour-bar button{color:#fff;background:rgba(255,255,255,.14);border:0;border-radius:4px;padding:8px 14px;cursor:pointer;font-size:13px}
+.tour-bar a:hover,.tour-bar button:hover{background:rgba(255,255,255,.28)}
+#tourFrame{flex:1;width:100%;border:0;background:#111}
+
+@media(max-width:760px){
+.container{width:min(100% - 34px,560px)}.nav{height:70px;position:relative}
+.navlinks{display:none;position:absolute;z-index:5;top:70px;left:0;right:0;background:#f7f7f3;padding:22px;flex-direction:column;align-items:flex-start;gap:20px;border-bottom:1px solid #ddd}
+.navlinks.open{display:flex}.nav-cta{display:none}.menu{display:block}
+.hero{grid-template-columns:1fr;gap:32px;padding:55px 0 45px}
+.hero-visual,.hero-visual img{min-height:300px;height:300px}
+.section{padding:65px 0}.section-top,.cta-inner{display:block}.section-desc{margin-top:18px}
+.about-grid{grid-template-columns:1fr;gap:25px}.cards,.steps{grid-template-columns:1fr}.card{min-height:unset}
+.cta .primary{margin-top:20px}.footer-inner{display:block;line-height:2}
+.tour-bar strong{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="container nav">
+  <a class="brand" href="#home"><span class="brand-mark">L</span>LIB 360</a>
+  <button class="menu" id="menuBtn" aria-label="Buka menu">☰</button>
+  <nav class="navlinks" id="navlinks">
+    <a href="#home">Beranda</a>
+    <a href="#about">Tentang</a>
+    <a href="#features">Fasilitas</a>
+    <a href="#guide">Panduan</a>
+  </nav>
+  <a class="nav-cta" href="virtual-tour/index.htm" data-tour>Mulai Virtual Tour ↗</a>
+</header>
+
+<main id="home">
+  <section class="container hero">
+    <div>
+      <div class="eyebrow">JELAJAHI PERPUSTAKAAN KOTA TARAKAN</div>
+      <h1>Jelajahi Lebih Dekat<br><span>Perpustakaan Kota Tarakan.</span></h1>
+      <p class="lead">Jelajahi ruang, koleksi, dan fasilitas Perpustakaan Kota Tarakan melalui pengalaman virtual tour yang interaktif dan informatif.</p>
+      <div class="actions">
+        <a class="primary" href="virtual-tour/index.htm" data-tour>Jelajahi Virtual Tour →</a>
+        <a class="secondary" href="#about">Pelajari lebih lanjut</a>
+      </div>
+      <div class="hero-note">Pengalaman eksplorasi dari mana saja.</div>
+    </div>
+    <div class="hero-visual" data-tour role="button" tabindex="0" aria-label="Mulai virtual tour">
+      <img src="images/hero.jpg" alt="Perpustakaan Kota Tarakan">
+      <div class="visual-tag">01 / VIRTUAL EXPERIENCE</div>
+    </div>
+  </section>
+
+  <section class="section white" id="about">
+    <div class="container about-grid">
+      <div>
+        <div class="section-index">01 — TENTANG VIRTUAL TOUR</div>
+        <h2>Mengenal ruang literasi tanpa batas ruang dan waktu.</h2>
+      </div>
+      <div class="about-copy">
+        <p>LIB 360 merupakan media informasi digital yang memungkinkan pengunjung melihat dan mengenal lingkungan Perpustakaan Kota Tarakan secara virtual.</p>
+        <p>Melalui tampilan panorama interaktif, pengunjung dapat menjelajahi area serta memperoleh gambaran mengenai fasilitas dan lingkungan yang tersedia.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-top">
+        <div>
+          <div class="section-index">02 — YANG DAPAT DIJELAJAHI</div>
+          <h2>Kenali area dan<br>fasilitas perpustakaan.</h2>
+        </div>
+        <p class="section-desc">Temukan berbagai area melalui pengalaman visual yang dirancang agar mudah digunakan.</p>
+      </div>
+      <div class="cards">
+        <article class="card"><div class="card-no">01</div><h3>Area Perpustakaan</h3><p>Lihat tata ruang dan berbagai area layanan perpustakaan.</p></article>
+        <article class="card"><div class="card-no">02</div><h3>Koleksi Buku</h3><p>Kenali area koleksi dan sumber bacaan yang tersedia.</p></article>
+        <article class="card"><div class="card-no">03</div><h3>Fasilitas Pengunjung</h3><p>Dapatkan gambaran mengenai fasilitas untuk pengunjung.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section white" id="guide">
+    <div class="container">
+      <div class="section-top">
+        <div>
+          <div class="section-index">03 — PANDUAN PENGGUNAAN</div>
+          <h2>Mulai menjelajah<br>dalam tiga langkah.</h2>
+        </div>
+        <p class="section-desc">Tidak perlu datang langsung ke lokasi untuk mendapatkan gambaran awal.</p>
+      </div>
+      <div class="steps">
+        <article class="step"><div class="step-no">01</div><h3>Masuk ke Virtual Tour</h3><p>Tekan tombol Mulai Virtual Tour pada halaman ini.</p></article>
+        <article class="step"><div class="step-no">02</div><h3>Jelajahi Panorama</h3><p>Geser tampilan untuk melihat area sekitar. Gunakan kontrol untuk memperbesar atau memperkecil tampilan.</p></article>
+        <article class="step"><div class="step-no">03</div><h3>Pilih Titik Informasi</h3><p>Tekan ikon atau hotspot pada panorama untuk berpindah area atau membaca informasi.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container cta-inner">
+      <div>
+        <div class="eyebrow" style="color:var(--soft)">SIAP UNTUK MENJELAJAHI?</div>
+        <h2>Perpustakaan Kota Tarakan, lebih dekat dalam satu kunjungan virtual.</h2>
+        <p>LIB 360 — Virtual Tour 360°</p>
+      </div>
+      <a class="primary" href="virtual-tour/index.htm" data-tour>Masuk ke Virtual Tour ↗</a>
+    </div>
+  </section>
+</main>
+
+<footer class="container footer">
+  <div class="footer-inner">
+    <strong>LIB 360</strong>
+    <span>© <span id="year">2026</span> Virtual Tour Perpustakaan Kota Tarakan.</span>
+    <a href="#home">Kembali ke atas ↑</a>
+  </div>
+</footer>
+
+<!-- Overlay virtual tour (3DVista) -->
+<div id="tour" role="dialog" aria-modal="true" aria-label="Virtual tour">
+  <div class="tour-bar">
+    <strong>LIB 360 · Virtual Tour</strong>
+    <span class="btns">
+      <a href="virtual-tour/index.htm" target="_blank" rel="noopener">Buka di tab baru</a>
+      <button id="tourClose">← Kembali ke Beranda</button>
+    </span>
+  </div>
+  <iframe id="tourFrame" title="LIB 360 Virtual Tour" allow="fullscreen; gyroscope; accelerometer; xr-spatial-tracking; vr" allowfullscreen></iframe>
+</div>
+
+<script>
+// Lokasi hasil publish 3DVista (relatif terhadap index.html ini)
+var TOUR_URL = 'virtual-tour/index.htm';
+
+var tour = document.getElementById('tour');
+var frame = document.getElementById('tourFrame');
+var lastFocus = null;
+
+function openTour(){
+  lastFocus = document.activeElement;
+  if(!frame.getAttribute('src')) frame.setAttribute('src', TOUR_URL); // dimuat saat pertama dibuka
+  tour.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  document.getElementById('tourClose').focus();
+}
+function closeTour(){
+  tour.classList.remove('open');
+  document.body.style.overflow = '';
+  if(lastFocus) lastFocus.focus();
+}
+
+document.querySelectorAll('[data-tour]').forEach(function(el){
+  el.addEventListener('click', function(e){ e.preventDefault(); openTour(); });
+  el.addEventListener('keydown', function(e){
+    if((e.key === 'Enter' || e.key === ' ') && el.getAttribute('role') === 'button'){ e.preventDefault(); openTour(); }
+  });
+});
+document.getElementById('tourClose').addEventListener('click', closeTour);
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && tour.classList.contains('open')) closeTour(); });
+
+// Menu mobile
+var navlinks = document.getElementById('navlinks');
+document.getElementById('menuBtn').addEventListener('click', function(){ navlinks.classList.toggle('open'); });
+navlinks.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ navlinks.classList.remove('open'); }); });
+
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
